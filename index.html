@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФотоКопиЦентр | Полиграфия и фотоуслуги — Ставрополь</title>
+  <meta name="description" content="ФотоКопиЦентр в Ставрополе: цифровая печать фотографий, фото на документы, ксерокопия, цветная и широкоформатная печать, сканирование, ламинирование, оцифровка видеокассет, сувениры с фото и переплёт документов." />
+
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            display: ['Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0B132B',
+              900: '#111C38',
+              800: '#162241',
+              700: '#1E293B',
+            },
+            gold: {
+              400: '#E2B857',
+              500: '#C9A24D',
+              600: '#A67C2E',
+            },
+            tealaccent: {
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              700: '#0F766E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Фиксированная высококонтрастная шапка */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: #F8FAFC;
+      border-bottom: 2px solid #C9A24D;
+      box-shadow: 0 4px 20px rgba(11, 19, 43, 0.25);
+    }
+
+    /* Тонкая геометрическая сетка для тёмных секций */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Плавные анимации появления при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Анимация toast-уведомления */
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-show {
+      animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#0B132B] text-slate-100 font-sans antialiased selection:bg-[#C9A24D]/30 selection:text-white overflow-x-hidden">
+
+  <!-- ==================== 1. ВЕРХНЯЯ НАВИГАЦИОННАЯ СТРОКА (HEADER) ==================== -->
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A24D] rounded-xl">
+        <span class="w-10 h-10 rounded-xl bg-[#0B132B] text-[#E2B857] border border-[#C9A24D] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-base sm:text-lg tracking-tight text-[#0B132B] leading-none">
+            ФотоКопиЦентр
+          </span>
+          <span class="text-[11px] font-semibold text-[#0F766E] tracking-wide mt-1">
+            г. Ставрополь
+          </span>
+        </div>
+      </a>
+
+      <!-- Навигация (Desktop) -->
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#0B132B]">
+        <a href="#about" class="hover:text-[#A67C2E] transition-colors py-1">О центре</a>
+        <a href="#services" class="hover:text-[#A67C2E] transition-colors py-1">Услуги</a>
+        <a href="#cases" class="hover:text-[#A67C2E] transition-colors py-1">Кейсы</a>
+        <a href="#reviews" class="hover:text-[#A67C2E] transition-colors py-1">Отзывы</a>
+        <a href="#contacts" class="hover:text-[#0F766E] transition-colors py-1">Контакты</a>
+      </nav>
+
+      <!-- Правые действия -->
+      <div class="flex items-center gap-3">
+        <a href="#order" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#0B132B] text-white border-2 border-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0B132B] font-display font-semibold text-xs sm:text-sm tracking-wide transition-all duration-200 shadow-sm active:scale-[0.98]">
+          Онлайн-заказ
+        </a>
+
+        <!-- Кнопка мобильного меню (бургер) -->
+        <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2.5 rounded-xl border-2 border-[#0B132B]/20 text-[#0B132B] hover:bg-[#0B132B]/5 transition-colors">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное выпадающее меню -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#F8FAFC] border-t border-[#C9A24D]/40 px-5 py-5 shadow-lg">
+      <nav aria-label="Мобильная навигация" class="flex flex-col gap-1.5 text-sm font-semibold text-[#0B132B]">
+        <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-[#0B132B]/5 hover:text-[#A67C2E] transition-colors">О центре</a>
+        <a href="#services" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-[#0B132B]/5 hover:text-[#A67C2E] transition-colors">Услуги</a>
+        <a href="#cases" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-[#0B132B]/5 hover:text-[#A67C2E] transition-colors">Кейсы</a>
+        <a href="#reviews" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-[#0B132B]/5 hover:text-[#A67C2E] transition-colors">Отзывы</a>
+        <a href="#contacts" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-[#0B132B]/5 hover:text-[#0F766E] transition-colors">Контакты</a>
+        <a href="#order" class="mobile-nav-link mt-2 px-4 py-3.5 rounded-xl bg-[#0B132B] text-white border-2 border-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0B132B] font-display font-semibold text-center transition-colors">
+          Онлайн-заказ
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================== 2. HERO-БЛОК ==================== -->
+    <section class="relative bg-gradient-to-b from-[#0B132B] via-[#111C38] to-[#0B132B] bg-grid-pattern border-b border-white/10 pt-32 sm:pt-36 lg:pt-40 pb-20 sm:pb-24 lg:pb-28 overflow-hidden">
+      <!-- Мягкое декоративное свечение -->
+      <div class="pointer-events-none absolute top-20 -left-24 w-96 h-96 rounded-full bg-[#14B8A6]/10 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#C9A24D]/10 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Текстовая колонка -->
+          <div class="lg:col-span-7 reveal">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#162241] border border-[#C9A24D]/40 text-xs sm:text-sm font-medium text-slate-200 mb-6">
+              <span class="w-2 h-2 rounded-full bg-[#14B8A6] shrink-0"></span>
+              <span>г. Ставрополь • ул. Тухачевского, д. 20/1 (цоколь)</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] tracking-tight text-white leading-[1.12] mb-5">
+              ФотоКопиЦентр <span class="text-[#E2B857] font-normal">|</span> Полиграфия и фотоуслуги
+            </h1>
+
+            <p class="font-display font-semibold text-lg sm:text-2xl text-[#14B8A6] tracking-tight mb-6">
+              Точность печати. Скорость исполнения.
+            </p>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-9">
+              Профессиональная фотопечать, оперативная полиграфия, широкоформатные чертежи, постпечатная обработка и бережная оцифровка архивов для частных клиентов и организаций Ставрополя.
+            </p>
+
+            <!-- Кнопки CTA -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a href="#order" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#C9A24D] hover:bg-[#E2B857] text-[#0B132B] font-display font-bold text-sm tracking-wide transition-all shadow-lg active:scale-[0.98]">
+                <span>Оформить онлайн-заказ</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+
+              <button type="button" class="copy-address-trigger inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#162241] hover:bg-[#1E293B] border border-white/20 hover:border-[#C9A24D]/60 text-white font-display font-semibold text-sm tracking-wide transition-all active:scale-[0.98]">
+                <svg class="w-4 h-4 text-[#E2B857]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+                </svg>
+                <span>Скопировать адрес</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Минималистичная SVG-геометрия -->
+          <div class="lg:col-span-5 reveal flex justify-center lg:justify-end">
+            <div class="w-full max-w-md rounded-2xl bg-[#111C38]/90 border border-white/10 p-6 sm:p-7 shadow-2xl">
+              <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="Абстрактная геометрия полиграфии и цветопередачи">
+                <defs>
+                  <linearGradient id="heroCardGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#162241" />
+                    <stop offset="100%" stop-color="#0B132B" />
+                  </linearGradient>
+                  <linearGradient id="accentStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#14B8A6" />
+                    <stop offset="100%" stop-color="#E2B857" />
+                  </linearGradient>
+                </defs>
+                <!-- Полиграфические метки реза -->
+                <path d="M18 32V16H34M366 16H382V32M382 268V284H366M34 284H18V268" stroke="#C9A24D" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+                <!-- Фоновый лист -->
+                <rect x="46" y="36" width="220" height="168" rx="12" fill="#0B132B" stroke="#E2E8F0" stroke-opacity="0.14" stroke-width="1.2" />
+                <path d="M72 68H186M72 88H236M72 108H154" stroke="#64748B" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+                <rect x="72" y="130" width="96" height="50" rx="6" stroke="#14B8A6" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 4" />
+                <!-- Передний лист -->
+                <rect x="116" y="72" width="234" height="186" rx="14" fill="url(#heroCardGrad)" stroke="#C9A24D" stroke-opacity="0.5" stroke-width="1.5" />
+                <!-- Цветовые круги -->
+                <rect x="138" y="96" width="190" height="84" rx="8" fill="#0B132B" stroke="#FFFFFF" stroke-opacity="0.08" />
+                <circle cx="196" cy="138" r="24" fill="#14B8A6" fill-opacity="0.22" stroke="#14B8A6" stroke-width="1.5" />
+                <circle cx="233" cy="138" r="24" fill="#C9A24D" fill-opacity="0.24" stroke="#E2B857" stroke-width="1.5" />
+                <circle cx="270" cy="138" r="24" fill="#E2E8F0" fill-opacity="0.08" stroke="#E2E8F0" stroke-opacity="0.4" stroke-width="1.5" />
+                <!-- Линия калибровки -->
+                <line x1="138" y1="202" x2="328" y2="202" stroke="url(#accentStroke)" stroke-width="2" stroke-linecap="round" />
+                <!-- Цветовые шкалы -->
+                <rect x="138" y="218" width="34" height="14" rx="4" fill="#14B8A6" />
+                <rect x="180" y="218" width="34" height="14" rx="4" fill="#C9A24D" />
+                <rect x="222" y="218" width="34" height="14" rx="4" fill="#475569" />
+                <rect x="264" y="218" width="64" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.14" />
+              </svg>
+              <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                <span>Работаем 7 дней в неделю</span>
+                <span class="text-[#E2B857] font-semibold">Ставрополь</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. БЛОК «О ЦЕНТРЕ» ==================== -->
+    <section id="about" class="py-20 sm:py-24 bg-[#111C38] border-b border-white/10 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Описание и 3 показателя -->
+          <div class="lg:col-span-7 reveal">
+            <p class="text-xs font-display font-bold uppercase tracking-[0.18em] text-[#14B8A6] mb-3">
+              01 / О центре
+            </p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight text-white mb-6">
+              Стандарты качества в каждом отпечатке
+            </h2>
+
+            <p class="text-base text-slate-300 leading-relaxed mb-10">
+              ФотоКопиЦентр в Ставрополе объединяет все востребованные направления полиграфии и фотоуслуг: от срочной печати документов и фотографий на паспорт до широкоформатных чертежей, оцифровки видеокассет и изготовления сувенирной продукции. Мы гарантируем стабильное качество, точную цветопередачу, аккуратную постпечатную обработку и строгое соблюдение сроков выполнения каждого заказа.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-[#162241] border border-white/10">
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-[#E2B857] mb-1.5">
+                  10 направлений
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-snug">
+                  Полный цикл фото-, копировальных и постпечатных услуг
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#162241] border border-white/10">
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-[#14B8A6] mb-1.5">
+                  7 дней в неделю
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-snug">
+                  Удобный график работы без выходных дней
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#162241] border border-white/10">
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-white mb-1.5">
+                  100% контроль
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-snug">
+                  Проверка цветопередачи, формата и геометрии каждого заказа
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Минималистичная премиальная SVG-композиция -->
+          <div class="lg:col-span-5 reveal">
+            <div class="rounded-2xl bg-[#0B132B] border border-[#C9A24D]/30 p-7 sm:p-8 shadow-xl">
+              <svg viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto mb-6" role="img" aria-label="Схема точности и контроля качества печати">
+                <rect x="16" y="16" width="328" height="208" rx="14" fill="#111C38" stroke="#FFFFFF" stroke-opacity="0.08" />
+                <circle cx="180" cy="120" r="68" stroke="#C9A24D" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6" />
+                <circle cx="180" cy="120" r="46" stroke="#14B8A6" stroke-opacity="0.6" stroke-width="1.5" />
+                <path d="M180 34V62M180 178V206M94 120H122M238 120H266" stroke="#E2B857" stroke-width="1.5" stroke-linecap="round" />
+                <rect x="156" y="96" width="48" height="48" rx="10" fill="#162241" stroke="#E2B857" stroke-width="1.5" />
+                <path d="M170 120L177 127L191 113" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div class="space-y-2 text-sm">
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>Пн–Пт</span>
+                  <span class="font-display font-semibold text-white">9:00 – 19:00</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>Сб–Вс</span>
+                  <span class="font-display font-semibold text-white">10:00 – 17:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. БЛОК «УСЛУГИ» (10 РЕАЛЬНЫХ УСЛУГ) ==================== -->
+    <section id="services" class="py-20 sm:py-24 bg-[#0B132B] border-b border-white/10 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs font-display font-bold uppercase tracking-[0.18em] text-[#E2B857] mb-3">
+              02 / Услуги центра
+            </p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight text-white mb-3">
+              Все 10 направлений работы
+            </h2>
+            <p class="text-base text-slate-300 leading-relaxed">
+              Нажмите «Заказать» на нужной услуге — она автоматически подставится в форму онлайн-заказа.
+            </p>
+          </div>
+          <a href="https://fotocopy26.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-display font-semibold text-[#14B8A6] hover:text-[#E2B857] transition-colors shrink-0">
+            <span>Прейскурант на fotocopy26.ru</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Сетка из 10 карточек услуг -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- 1 -->
+          <article class="reveal flex flex-col justify-between p-6 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/60 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-[#0B132B] text-[#E2B857] border border-[#C9A24D]/30 flex items-center justify-center mb-5" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Цифровая печать фотографий</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Насыщенная цветопередача и чёткая детализация снимков на качественной фотобумаге. Идеально для семейных альбомов и портфолио.
+              </p>
+            </div>
+            <button type="button" data-service="Цифровая печать фотографий" class="order-service-btn w-full py-2.5 px-4 rounded-xl bg-[#0B132B] hover:bg-[#C9A24D] text-[#E2B857] hover:text-[#0B132B] border border-[#C9A24D]/40 font-display font-semibold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+          <!-- 2 -->
+          <article class="reveal flex flex-col justify-between p-6 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/60 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-[#0B132B] text-[#14B8A6] border border-[#14B8A6]/30 flex items-center justify-center mb-5" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Фотографии для документов</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Срочная съёмка и печать фото на паспорт, визу, удостоверения и личные дела в строгом соответствии с актуальными требованиями.
+              </p>
+            </div>
+            <button type="button" data-service="Фотографии для документов" class="order-service-btn w-full py-2.5 px-4 rounded-xl bg-[#0B132B] hover:bg-[#C9A24D] text-[#E2B857] hover:text-[#0B132B] border border-[#C9A24D]/40 font-display font-semibold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+          <!-- 3 -->
+          <article class="reveal flex flex-col justify-between p-6 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/60 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-[#0B132B] text-[#E2B857] border border-[#C9A24D]/30 flex items-center justify-center mb-5" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Ксерокопия и распечатка документов</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Оперативное чёрно-белое копирование и распечатка текстовых материалов, договоров и учебных работ с высокой контрастностью шрифта.
+              </p>
+            </div>
+            <button type="button" data-service="Ксерокопия и распечатка документов" class="order-service-btn w-full py-2.5 px-4 rounded-xl bg-[#0B132B] hover:bg-[#C9A24D] text-[#E2B857] hover:text-[#0B132B] border border-[#C9A24D]/40 font-display font-semibold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+          <!-- 4 -->
+          <article class="reveal flex flex-col justify-between p-6 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/60 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-[#0B132B] text-[#14B8A6] border border-[#14B8A6]/30 flex items-center justify-center mb-5" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Цветная распечатка документов</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Презентации, коммерческие предложения, графики и раздаточные материалы с ровной заливкой и точной передачей корпоративных цветов.
+              </p>
+            </div>
+            <button type="button" data-service="Цветная распечатка документов" class="order-service-btn w-full py-2.5 px-4 rounded-xl bg-[#0B132B] hover:bg-[#C9A24D] text-[#E2B857] hover:text-[#0B132B] border border-[#C9A24D]/40 font-display font-semibold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+          <!-- 5 -->
+          <article class="reveal flex flex-col justify-between p-6 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/60 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-[#0B132B] text-[#E2B857] border border-[#C9A24D]/30 flex items-center justify-center mb-5" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5M3.75 12h16.5" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Сканирование</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Перевод бумажных документов, справок и фотографий в чёткие цифровые файлы без искажений и потери мелкого текста.
+              </p>
+            </div>
+            <button type="button" data-service="Сканирование" class="order-service-btn w-full py-2.5 px-4 rounded-xl bg-[#0B132B] hover:bg-[#C9A24D] text-[#E2B857] hover:text-[#0B132B] border border-[#C9A24D]/40 font-display font-semibold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+          <!-- 6 -->
+          <article class="reveal flex flex-col justify-between p-6 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/60 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-[#0B132B] text-[#14B8A6] border border-[#14B8A6]/30 flex items-center justify-center mb-5" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Ламинирование</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Надёжная защита важных документов, сертификатов, прайс-листов и пропусков от влаги, заломов и истирания.
+              </p>
+            </div>
+            <button type="button" data-service="Ламинирование" class="order-service-btn w-full py-2.5 px-4 rounded-xl bg-[#0B132B] hover:bg-[#C9A24D] text-[#E2B857] hover:text-[#0B132B] border border-[#C9A24D]/40 font-display font-semibold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+          <!-- 7 -->
+          <article class="reveal flex flex-col justify-between p-6 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/60 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-[#0B132B] text-[#E2B857] border border-[#C9A24D]/30 flex items-center justify-center mb-5" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-1.5A1.125 1.125 0 0118 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M20.625 4.5h-1.5C18.504 4.5 18 5.004 18 5.625m3.75 0v1.5c0 .621-.504 1.125-1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M3.375 4.5h1.5C5.496 4.5 6 5.004 6 5.625m-3.75 0v1.5c0 .621.504 1.125 1.125 1.125m0 0h1.5m-1.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m1.5-3.75C5.496 8.25 6 7.746 6 7.125v-1.5M4.875 8.25C5.496 8.25 6 8.754 6 9.375v1.5m0-5.25v5.25m0-5.25C6 5.004 6.504 4.5 7.125 4.5h9.75c.621 0 1.125.504 1.125 1.125m1.125 2.625h1.5m-1.5 0A1.125 1.125 0 0118 7.125v-1.5m1.125 2.625c-.621 0-1.125.504-1.125 1.125v1.5m2.625-2.625c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125M18 5.625v5.25M7.125 12h9.75m-9.75 0A1.125 1.125 0 016 10.875M7.125 12C6.504 12 6 12.504 6 13.125m0-2.25C6 11.496 5.496 12 4.875 12M18 10.875c0 .621-.504 1.125-1.125 1.125M18 10.875c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125m-12 5.25v-5.25m0 5.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125m-12 0v-1.5c0-.621-.504-1.125-1.125-1.125M18 18.375v-5.25m0 5.25v-1.5c0-.621.504-1.125 1.125-1.125M18 13.125v1.5c0 .621.504 1.125 1.125 1.125M18 13.125c0-.621.504-1.125 1.125-1.125M6 13.125v1.5c0 .621-.504 1.125-1.125 1.125M6 13.125C6 12.504 5.496 12 4.875 12m-1.5 0h1.5m-1.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125M19.125 12h1.5m0 0c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h1.5m14.25 0h1.5" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Оцифровка видеокассет</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Бережный перенос памятных семейных и архивных видеозаписей с кассет в современный цифровой формат для долгого хранения.
+              </p>
+            </div>
+            <button type="button" data-service="Оцифровка видеокассет" class="order-service-btn w-full py-2.5 px-4 rounded-xl bg-[#0B132B] hover:bg-[#C9A24D] text-[#E2B857] hover:text-[#0B132B] border border-[#C9A24D]/40 font-display font-semibold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+          <!-- 8 -->
+          <article class="reveal flex flex-col justify-between p-6 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/60 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-[#0B132B] text-[#14B8A6] border border-[#14B8A6]/30 flex items-center justify-center mb-5" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Изготовление сувениров с фото</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Персональные подарки и корпоративная продукция с вашим изображением или логотипом. Стойкое нанесение и яркие цвета.
+              </p>
+            </div>
+            <button type="button" data-service="Изготовление сувениров с фото" class="order-service-btn w-full py-2.5 px-4 rounded-xl bg-[#0B132B] hover:bg-[#C9A24D] text-[#E2B857] hover:text-[#0B132B] border border-[#C9A24D]/40 font-display font-semibold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+          <!-- 9 -->
+          <article class="reveal flex flex-col justify-between p-6 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/60 transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-[#0B132B] text-[#E2B857] border border-[#C9A24D]/30 flex items-center justify-center mb-5" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">Широкоформатная печать</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Печать инженерных чертежей, схем, плакатов и постеров крупного формата с точным соблюдением масштаба и чёткостью линий.
+              </p>
+            </div>
+            <button type="button" data-service="Широкоформатная печать" class="order-service-btn w-full py-2.5 px-4 rounded-xl bg-[#0B132B] hover:bg-[#C9A24D] text-[#E2B857] hover:text-[#0B132B] border border-[#C9A24D]/40 font-display font-semibold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+          <!-- 10 -->
+          <article class="reveal sm:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-6 p-6 rounded-2xl bg-gradient-to-r from-[#162241] to-[#111C38] border border-[#C9A24D]/35 hover:border-[#C9A24D] transition-all duration-300">
+            <div class="flex items-start gap-5">
+              <div class="w-12 h-12 rounded-xl bg-[#0B132B] text-[#14B8A6] border border-[#14B8A6]/35 flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-white mb-1.5">Переплёт документов</h3>
+                <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
+                  Аккуратная брошюровка и переплёт дипломных работ, отчётов, презентаций и проектной документации для представительного вида и долговечности.
+                </p>
+              </div>
+            </div>
+            <button type="button" data-service="Переплёт документов" class="order-service-btn sm:w-48 shrink-0 py-3 px-5 rounded-xl bg-[#C9A24D] hover:bg-[#E2B857] text-[#0B132B] font-display font-bold text-xs uppercase tracking-wider transition-colors">
+              Заказать
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. БЛОК «КЕЙСЫ И РЕЗУЛЬТАТЫ» ==================== -->
+    <section id="cases" class="py-20 sm:py-24 bg-[#111C38] border-b border-white/10 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="text-xs font-display font-bold uppercase tracking-[0.18em] text-[#14B8A6] mb-3">
+            03 / Кейсы и результаты
+          </p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight text-white mb-3">
+            Практические решения для клиентов
+          </h2>
+          <p class="text-base text-slate-300 leading-relaxed">
+            Комплексное выполнение задач в одном центре без потери времени на поиск разных подрядчиков.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Кейс 1 -->
+          <article class="reveal flex flex-col justify-between p-7 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/50 transition-colors">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-lg bg-[#C9A24D]/15 text-[#E2B857] text-[11px] font-display font-bold uppercase tracking-wider mb-5">
+                Кейс 01 • Проекты и бизнес
+              </span>
+              <h3 class="font-display font-bold text-lg text-white mb-5">
+                Проектная и презентационная документация
+              </h3>
+              <div class="space-y-4 text-sm">
+                <div>
+                  <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-400 mb-1">Задача</span>
+                  <p class="text-slate-200 leading-relaxed">Подготовить полный комплект чертежей и цветных пояснительных записок к защите проекта.</p>
+                </div>
+                <div>
+                  <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-400 mb-1">Решение</span>
+                  <p class="text-slate-200 leading-relaxed">Выполнили широкоформатную и цветную распечатку, а затем аккуратный переплёт всех томов.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/10">
+              <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-[#14B8A6] mb-1">Результат</span>
+              <p class="text-sm font-medium text-white">Готовый комплект с точной геометрией и чистым цветом за один визит.</p>
+            </div>
+          </article>
+
+          <!-- Кейс 2 -->
+          <article class="reveal flex flex-col justify-between p-7 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/50 transition-colors">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-lg bg-[#14B8A6]/15 text-[#2DD4BF] text-[11px] font-display font-bold uppercase tracking-wider mb-5">
+                Кейс 02 • Семейный архив
+              </span>
+              <h3 class="font-display font-bold text-lg text-white mb-5">
+                Сохранение архивных записей
+              </h3>
+              <div class="space-y-4 text-sm">
+                <div>
+                  <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-400 mb-1">Задача</span>
+                  <p class="text-slate-200 leading-relaxed">Спасти старые видеокассеты от размагничивания и обновить семейный фотоальбом.</p>
+                </div>
+                <div>
+                  <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-400 mb-1">Решение</span>
+                  <p class="text-slate-200 leading-relaxed">Провели бережную оцифровку видеокассет и цифровую печать отобранных фотографий.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/10">
+              <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-[#14B8A6] mb-1">Результат</span>
+              <p class="text-sm font-medium text-white">Весь архив перенесён в долговечный цифровой формат и оформлен в печатный альбом.</p>
+            </div>
+          </article>
+
+          <!-- Кейс 3 -->
+          <article class="reveal flex flex-col justify-between p-7 rounded-2xl bg-[#162241] border border-white/10 hover:border-[#C9A24D]/50 transition-colors">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-lg bg-[#C9A24D]/15 text-[#E2B857] text-[11px] font-display font-bold uppercase tracking-wider mb-5">
+                Кейс 03 • Корпоративные материалы
+              </span>
+              <h3 class="font-display font-bold text-lg text-white mb-5">
+                Сувениры с фото и срочное ламинирование
+              </h3>
+              <div class="space-y-4 text-sm">
+                <div>
+                  <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-400 mb-1">Задача</span>
+                  <p class="text-slate-200 leading-relaxed">Подготовить памятные сувениры и защищённые раздаточные материалы к мероприятию.</p>
+                </div>
+                <div>
+                  <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-400 mb-1">Решение</span>
+                  <p class="text-slate-200 leading-relaxed">Изготовили партию сувениров с фото и выполнили срочное ламинирование прайс-листов и бейджей.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/10">
+              <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-[#14B8A6] mb-1">Результат</span>
+              <p class="text-sm font-medium text-white">Материалы выдержали активное использование и были готовы точно к началу события.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. БЛОК «ОТЗЫВЫ» ==================== -->
+    <section id="reviews" class="py-20 sm:py-24 bg-[#0B132B] border-b border-white/10 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="text-xs font-display font-bold uppercase tracking-[0.18em] text-[#E2B857] mb-3">
+            04 / Отзывы
+          </p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight text-white">
+            Впечатления наших клиентов
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Отзыв 1 -->
+          <blockquote class="reveal flex flex-col justify-between p-7 rounded-2xl bg-[#162241] border border-white/10">
+            <div>
+              <svg class="w-8 h-8 text-[#C9A24D]/60 mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+              </svg>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
+                «Печатаю здесь широкоформатные чертежи и делаю переплёт проектных томов. Линии всегда чёткие, масштаб точный, а работа выполняется без задержек.»
+              </p>
+            </div>
+            <footer class="flex items-center gap-3.5 pt-4 border-t border-white/10">
+              <div class="w-10 h-10 rounded-full bg-[#0B132B] text-[#E2B857] border border-[#C9A24D]/40 font-display font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">
+                АМ
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm text-white">Алексей М.</div>
+                <div class="text-xs text-slate-400">Инженер-проектировщик</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <!-- Отзыв 2 -->
+          <blockquote class="reveal flex flex-col justify-between p-7 rounded-2xl bg-[#162241] border border-white/10">
+            <div>
+              <svg class="w-8 h-8 text-[#C9A24D]/60 mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+              </svg>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
+                «Отдавала на оцифровку семейные видеокассеты и заказывала печать фотографий. Всё сделали бережно и аккуратно, цвета на снимках естественные.»
+              </p>
+            </div>
+            <footer class="flex items-center gap-3.5 pt-4 border-t border-white/10">
+              <div class="w-10 h-10 rounded-full bg-[#0B132B] text-[#14B8A6] border border-[#14B8A6]/40 font-display font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">
+                ЕВ
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm text-white">Елена В.</div>
+                <div class="text-xs text-slate-400">Частный клиент</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <!-- Отзыв 3 -->
+          <blockquote class="reveal flex flex-col justify-between p-7 rounded-2xl bg-[#162241] border border-white/10">
+            <div>
+              <svg class="w-8 h-8 text-[#C9A24D]/60 mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+              </svg>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
+                «Заказывали цветную печать презентаций и ламинирование материалов к деловой встрече. Оперативно, качественно и удобно, что центр работает в выходные.»
+              </p>
+            </div>
+            <footer class="flex items-center gap-3.5 pt-4 border-t border-white/10">
+              <div class="w-10 h-10 rounded-full bg-[#0B132B] text-[#E2B857] border border-[#C9A24D]/40 font-display font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">
+                ДК
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm text-white">Дмитрий К.</div>
+                <div class="text-xs text-slate-400">Руководитель отдела продаж</div>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ПРИЗЫВ К ДЕЙСТВИЮ / ОНЛАЙН-ЗАКАЗ ==================== -->
+    <section id="order" class="py-20 sm:py-24 bg-[#111C38] border-b border-white/10 scroll-mt-20">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <p class="text-xs font-display font-bold uppercase tracking-[0.18em] text-[#14B8A6] mb-3">
+            05 / Онлайн-заказ
+          </p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight text-white mb-4">
+            Готовы оформить заказ онлайн?
+          </h2>
+          <p class="text-base text-slate-300 leading-relaxed">
+            Заполните заявку — мы уточним детали, сроки и стоимость выполнения по прейскуранту.
+          </p>
+        </div>
+
+        <div class="reveal rounded-2xl bg-[#162241] border border-[#C9A24D]/35 p-7 sm:p-10 shadow-2xl">
+          <form id="orderForm" novalidate class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Имя -->
+              <div>
+                <label for="fieldName" class="block text-xs font-display font-bold uppercase tracking-wider text-slate-200 mb-2">
+                  Имя <span class="text-[#E2B857]">*</span>
+                </label>
+                <input id="fieldName" name="name" type="text" required autocomplete="name" placeholder="Иван Петров" class="w-full px-4 py-3.5 rounded-xl bg-[#0B132B] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/60 focus:border-[#C9A24D] transition-all" />
+                <p id="errName" class="hidden mt-1.5 text-xs text-rose-400">Пожалуйста, укажите ваше имя.</p>
+              </div>
+
+              <!-- Услуга -->
+              <div>
+                <label for="fieldService" class="block text-xs font-display font-bold uppercase tracking-wider text-slate-200 mb-2">
+                  Услуга <span class="text-[#E2B857]">*</span>
+                </label>
+                <select id="fieldService" name="service" required class="w-full px-4 py-3.5 rounded-xl bg-[#0B132B] border border-white/15 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/60 focus:border-[#C9A24D] transition-all">
+                  <option value="">Выберите услугу</option>
+                  <option value="Цифровая печать фотографий">Цифровая печать фотографий</option>
+                  <option value="Фотографии для документов">Фотографии для документов</option>
+                  <option value="Ксерокопия и распечатка документов">Ксерокопия и распечатка документов</option>
+                  <option value="Цветная распечатка документов">Цветная распечатка документов</option>
+                  <option value="Сканирование">Сканирование</option>
+                  <option value="Ламинирование">Ламинирование</option>
+                  <option value="Оцифровка видеокассет">Оцифровка видеокассет</option>
+                  <option value="Изготовление сувениров с фото">Изготовление сувениров с фото</option>
+                  <option value="Широкоформатная печать">Широкоформатная печать</option>
+                  <option value="Переплёт документов">Переплёт документов</option>
+                </select>
+                <p id="errService" class="hidden mt-1.5 text-xs text-rose-400">Пожалуйста, выберите услугу из списка.</p>
+              </div>
+            </div>
+
+            <!-- Email или телефон -->
+            <div>
+              <label for="fieldContact" class="block text-xs font-display font-bold uppercase tracking-wider text-slate-200 mb-2">
+                Email или телефон <span class="text-[#E2B857]">*</span>
+              </label>
+              <input id="fieldContact" name="contact" type="text" required placeholder="name@example.ru или удобный номер телефона" class="w-full px-4 py-3.5 rounded-xl bg-[#0B132B] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/60 focus:border-[#C9A24D] transition-all" />
+              <p id="errContact" class="hidden mt-1.5 text-xs text-rose-400">Укажите корректный Email или номер телефона для связи.</p>
+            </div>
+
+            <!-- Комментарий к заказу -->
+            <div>
+              <label for="fieldComment" class="block text-xs font-display font-bold uppercase tracking-wider text-slate-200 mb-2">
+                Комментарий к заказу <span class="text-[#E2B857]">*</span>
+              </label>
+              <textarea id="fieldComment" name="comment" rows="4" required placeholder="Укажите формат, количество, желаемые сроки и любые детали заказа..." class="w-full px-4 py-3.5 rounded-xl bg-[#0B132B] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/60 focus:border-[#C9A24D] transition-all resize-none"></textarea>
+              <p id="errComment" class="hidden mt-1.5 text-xs text-rose-400">Опишите ваш заказ (минимум 5 символов).</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <p class="text-xs text-slate-400">
+                Официальный сайт центра: <a href="https://fotocopy26.ru/" target="_blank" rel="noopener noreferrer" class="text-[#E2B857] hover:text-white underline underline-offset-4 transition-colors">fotocopy26.ru</a>
+              </p>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#C9A24D] hover:bg-[#E2B857] text-[#0B132B] font-display font-bold text-sm tracking-wide transition-all shadow-lg active:scale-[0.98]">
+                <span>Отправить запрос</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Подтверждение отправки -->
+          <div id="orderSuccess" class="hidden py-10 text-center space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#14B8A6]/15 text-[#14B8A6] border border-[#14B8A6]/30 flex items-center justify-center mx-auto">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-white mb-1.5">Запрос успешно отправлен</h3>
+              <p class="text-sm text-slate-300 max-w-md mx-auto">
+                Благодарим за обращение в ФотоКопиЦентр. Мы рассмотрим детали вашей заявки и свяжемся с вами по указанному контакту.
+              </p>
+            </div>
+            <button id="newOrderBtn" type="button" class="inline-flex items-center px-5 py-2.5 rounded-xl border border-white/20 text-xs font-display font-semibold text-white hover:bg-white/10 transition-colors">
+              Отправить ещё один запрос
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 8. ФУТЕР / КОНТАКТЫ ==================== -->
+  <footer id="contacts" class="bg-[#0B132B] text-slate-300 scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+
+        <!-- Адрес -->
+        <div class="md:col-span-5">
+          <div class="font-display font-bold text-lg text-white mb-3">ФотоКопиЦентр</div>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            г. Ставрополь, ул. Тухачевского, д. 20/1 (цоколь)
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="copy-address-trigger inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#162241] hover:bg-[#1E293B] border border-[#C9A24D]/40 text-xs font-semibold text-[#E2B857] transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+              <span>Скопировать адрес</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Режим работы -->
+        <div class="md:col-span-4">
+          <div class="text-xs font-display font-bold uppercase tracking-wider text-[#14B8A6] mb-3">Режим работы</div>
+          <ul class="space-y-1.5 text-sm text-slate-300">
+            <li>Пн–Пт: <span class="text-white font-semibold">9:00–19:00</span></li>
+            <li>Сб: <span class="text-white font-semibold">10:00–17:00</span></li>
+            <li>Вс: <span class="text-white font-semibold">10:00–17:00</span></li>
+          </ul>
+        </div>
+
+        <!-- Официальный сайт -->
+        <div class="md:col-span-3 md:text-right">
+          <div class="text-xs font-display font-bold uppercase tracking-wider text-[#14B8A6] mb-3">Официальный сайт</div>
+          <div class="flex flex-col md:items-end gap-2.5 text-sm">
+            <a href="https://fotocopy26.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[#E2B857] hover:text-white transition-colors">
+              <span>https://fotocopy26.ru/</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+            <a href="#top" class="text-slate-400 hover:text-white transition-colors">Наверх ↑</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 ФотоКопиЦентр. Все права защищены.</p>
+        <p>Ставрополь • Полиграфия и фотоуслуги</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST-УВЕДОМЛЕНИЕ ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[1100] hidden px-4 py-3 rounded-xl bg-[#F8FAFC] text-[#0B132B] border-2 border-[#C9A24D] shadow-2xl text-xs font-semibold flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-[#0F766E] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+    </svg>
+    <span id="toastText">Готово</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const ADDRESS_TEXT = 'г. Ставрополь, ул. Тухачевского, д. 20/1 (цоколь)';
+
+      // ---------- Toast-уведомление ----------
+      const toastEl = document.getElementById('toast');
+      const toastTextEl = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastTextEl) return;
+        toastTextEl.textContent = message;
+        toastEl.classList.remove('hidden', 'toast-show');
+        void toastEl.offsetWidth;
+        toastEl.classList.add('toast-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 2800);
+      }
+
+      // ---------- Мобильное меню ----------
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        if (menuIconOpen && menuIconClose) {
+          menuIconOpen.classList.toggle('hidden', open);
+          menuIconClose.classList.toggle('hidden', !open);
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          setMobileMenu(!isOpen);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // ---------- Копирование адреса (Hero и Футер) ----------
+      document.querySelectorAll('.copy-address-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const textarea = document.createElement('textarea');
+          textarea.value = ADDRESS_TEXT;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            if (document.execCommand('copy')) {
+              showToast('Адрес скопирован в буфер обмена');
+            }
+          } catch (e) {
+            showToast('Не удалось скопировать адрес');
+          }
+          document.body.removeChild(textarea);
+        });
+      });
+
+      // ---------- Клик «Заказать» на карточке услуги ----------
+      const fieldService = document.getElementById('fieldService');
+      const orderSection = document.getElementById('order');
+
+      document.querySelectorAll('.order-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const serviceName = btn.getAttribute('data-service');
+          if (fieldService && serviceName) {
+            fieldService.value = serviceName;
+          }
+          if (orderSection) {
+            orderSection.scrollIntoView({ behavior: 'smooth' });
+          }
+          showToast('Выбрана услуга: ' + serviceName);
+        });
+      });
+
+      // ---------- Валидация и отправка формы ----------
+      const orderForm = document.getElementById('orderForm');
+      const orderSuccess = document.getElementById('orderSuccess');
+      const newOrderBtn = document.getElementById('newOrderBtn');
+
+      if (orderForm && orderSuccess) {
+        orderForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const nameEl = document.getElementById('fieldName');
+          const serviceEl = document.getElementById('fieldService');
+          const contactEl = document.getElementById('fieldContact');
+          const commentEl = document.getElementById('fieldComment');
+
+          const errName = document.getElementById('errName');
+          const errService = document.getElementById('errService');
+          const errContact = document.getElementById('errContact');
+          const errComment = document.getElementById('errComment');
+
+          let isValid = true;
+
+          if (!nameEl.value.trim()) {
+            errName.classList.remove('hidden');
+            isValid = false;
+          } else {
+            errName.classList.add('hidden');
+          }
+
+          if (!serviceEl.value) {
+            errService.classList.remove('hidden');
+            isValid = false;
+          } else {
+            errService.classList.add('hidden');
+          }
+
+          if (contactEl.value.trim().length < 5) {
+            errContact.classList.remove('hidden');
+            isValid = false;
+          } else {
+            errContact.classList.add('hidden');
+          }
+
+          if (commentEl.value.trim().length < 5) {
+            errComment.classList.remove('hidden');
+            isValid = false;
+          } else {
+            errComment.classList.add('hidden');
+          }
+
+          if (!isValid) return;
+
+          orderForm.classList.add('hidden');
+          orderSuccess.classList.remove('hidden');
+          orderForm.reset();
+        });
+      }
+
+      if (newOrderBtn && orderForm && orderSuccess) {
+        newOrderBtn.addEventListener('click', () => {
+          orderSuccess.classList.add('hidden');
+          orderForm.classList.remove('hidden');
+        });
+      }
+
+      // ---------- Плавное появление элементов при скролле с гарантированным отображением ----------
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
